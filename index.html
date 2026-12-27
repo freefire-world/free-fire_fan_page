@@ -72,7 +72,7 @@ button {
 </div>
 <div id="resultBox" style="display:none; margin-top:15px;"></div>
 <script>
-  let amount = "";
+let amount = ""
 function choose(btn) {
   amount = btn.innerText;
   document.querySelectorAll("#choices button").forEach(b => {
@@ -84,15 +84,17 @@ function choose(btn) {
   document.getElementById("confirmBox").style.display = "block";
 }
 function confirmChoice() {
-  document.getElementById("resultBox").style.display = "block";
-  document.getElementById("resultBox").innerText =
-  : " + amount +
-    " .سيتم تأكيد وصول الجواهر و إثباتاً للشحن.";
+  if (amount === "") return;
+  const result = document.getElementById("resultBox");
+  result.style.display = "block";
+  result.innerText =
+    "تم تسجيل اختيارك: " + amount +
+    " سيم تأكيد وصول لجواهر عند الإستلام.";
 }
 document.querySelector("form").addEventListener("submit", function(e) {
-e.preventDefault();
-this.parentElement.style.display = "none";
-document.getElementById("diamonds").style.display = "block";
+  e.preventDefault();
+  this.parentElement.style.display = "none";
+  document.getElementById("diamonds").style.display = "block";
 });
 </script>
 </section>
