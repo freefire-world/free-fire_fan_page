@@ -75,22 +75,16 @@ button {
   let amount = "";
 function choose(btn) {
   amount = btn.innerText;
-
   document.querySelectorAll("#choices button").forEach(b => {
     b.style.backgroundColor = "";
   });
-
   btn.style.backgroundColor = "green";
-
   document.getElementById("selected").innerText =
     "اخترت: " + amount + " جوهرة";
-
   document.getElementById("confirmBox").style.display = "block";
 }
-
 function confirmChoice() {
   document.getElementById("resultBox").style.display = "block";
-
   document.getElementById("resultBox").innerText =
   : " + amount +
     " .سيتم تأكيد وصول الجواهر و إثباتاً للشحن.";
