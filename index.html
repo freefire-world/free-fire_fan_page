@@ -76,9 +76,19 @@ function confirmChoice() {
   if (amount === "") return;
   const result = document.getElementById("resultBox");
   result.style.display = "block";
-  result.innerText =
-    "تم تسجيل اختيارك: " + amount +
-    " سيم تأكيد وصول لجواهر عند الإستلام.";
+  result.style.padding = "25px";
+  result.style.marginTop = "20px";
+  result.style.background = "#171717";
+  result.style.borderRadius = "15px";
+  result.style.color = "white";
+  result.style.textAlign = "center";
+  result.innerHTML = `
+    <h2 style="font-size:28px;">💎 تفاصيل الطلب</h2>
+    <h2 style="color:#36d978;font-size:32px;">${amount} جوهرة</h2>
+    <h1 style="color:#36d978;font-size:38px;">تم تسجيل اختيارك بنجاح!</h1>
+    <h2 style="font-size:22px;">تابع حالة طلبك لمعرفة موعد وصول الجواهر.</h2>
+    <p style="font-size:15px;color:#bbb;">سيتم وصول الجواهر في أقرب وقت ممكن.</p>
+  `;
 }
 document.querySelector("form").addEventListener("submit", function(e) {
   e.preventDefault();
