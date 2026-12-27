@@ -55,6 +55,18 @@ button {
 <button onclick="choose(this)">💎 2180</button>
 <button onclick="choose(this)">💎 5600</button>
 </div>
+<section id="diamonds" style="display:none;text-align:center;color:white;background:#171717;padding:20px;border-radius:15px">
+<h2>💎 اختر كمية الجواهر</h2>
+<p>ملاحضة كلما زادت كمية الجواهر زادت مدة وصولها</p>
+
+<div id="choices">
+<button onclick="choose(this)">💎 100</button>
+<button onclick="choose(this)">💎 310</button>
+<button onclick="choose(this)">💎 520</button>
+<button onclick="choose(this)">💎 1060</button>
+<button onclick="choose(this)">💎 2180</button>
+<button onclick="choose(this)">💎 5600</button>
+</div>
 
 <p id="selected">لم تختر كمية بعد</p>
 </section>
@@ -71,5 +83,21 @@ this.parentElement.style.display = "none";
 document.getElementById("diamonds").style.display = "block";
 });
 </script>
+<p id="selected">لم تختر كمية بعد</p>
+</section>
+
+<script>
+let amount = "";
+function choose(btn) {
+amount = btn.innerText;
+document.getElementById("selected").innerText = "اخترت: " + amount;
+}
+document.querySelector("form").addEventListener("submit", function(e) {
+e.preventDefault();
+this.parentElement.style.display = "none";
+document.getElementById("diamonds").style.display = "block";
+});
+</script>
+  
 </body>
 </html>
