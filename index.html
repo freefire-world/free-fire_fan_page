@@ -70,16 +70,22 @@ button {
 <script>
 let amount = "";
 function choose(btn) {
-amount = btn.innerText;
-document.getElementById("selected").innerText = "اخترت: " + amount;
-}
+  amount = btn.innerText;
+  document.getElementById("selected").innerText =
+    "تم اختيار: " + amount + " جوهرة 💎";
+  document.querySelectorAll("#choices button").forEach(b => {
+    b.style.background = "";
+    b.style.border = "";
+  });
+  btn.style.background = "#00aaff";
+  btn.style.border = "3px solid white";
+  }
 document.querySelector("form").addEventListener("submit", function(e) {
 e.preventDefault();
 this.parentElement.style.display = "none";
 document.getElementById("diamonds").style.display = "block";
 });
 </script>
-<p id="selected">لم تختر كمية بعد</p>
 </section>
 </body>
 </html>
