@@ -68,18 +68,32 @@ button {
 </div>
 <p id="selected">لم تختر كمية بعد</p>
 <script>
-let amount = "";
+  let amount = "";
+
 function choose(btn) {
   amount = btn.innerText;
-  document.getElementById("selected").innerText =
-    "تم اختيار: " + amount + " جوهرة 💎";
+
   document.querySelectorAll("#choices button").forEach(b => {
-    b.style.background = "";
-    b.style.border = "";
+    b.style.backgroundColor = "";
   });
+
+  btn.style.backgroundColor = "green";
+
+  document.getElementById("selected").innerText =
+    "اخترت: " + amount + " جوهرة";
+
+  document.getElementById("confirmBox").style.display = "block";
+}
+
+function confirmChoice() {
+  document.getElementById("resultBox").style.display = "block";
+
+  document.getElementById("resultBox").innerText =
+  : " + amount +
+    " .سيتم تأكيد وصول الجواهر و إثباتاً للشحن.";
+}
   btn.style.background = "#00aaff";
   btn.style.border = "3px solid white";
-  }
 document.querySelector("form").addEventListener("submit", function(e) {
 e.preventDefault();
 this.parentElement.style.display = "none";
