@@ -67,9 +67,12 @@ button {
 <button onclick="choose(this)">💎 5600</button>
 </div>
 <p id="selected">لم تختر كمية بعد</p>
+  <div id="confirmBox" style="display:none; margin-top:15px;">
+  <button onclick="confirmChoice()">تأكيد</button>
+</div>
+<div id="resultBox" style="display:none; margin-top:15px;"></div>
 <script>
   let amount = "";
-
 function choose(btn) {
   amount = btn.innerText;
 
